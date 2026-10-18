@@ -76,7 +76,8 @@
 .daily-warning-heading { text-align: center; color: #ff8f00; margin-bottom: 15px; }
 
 /* Principles section */
-.principle-item { margin-bottom: 12px; line-height: 1.65; }
+.principle-item { margin-bottom: 18px; line-height: 1.65; }
+.principle-item strong { display: block; margin-bottom: 2px; }
 .principles-container { display: flex; flex-wrap: wrap; justify-content: space-between; font-size: 0.95em; }
 .principles-col { flex: 1; min-width: 300px; }
 .principles-col:first-child { margin-right: 15px; }
