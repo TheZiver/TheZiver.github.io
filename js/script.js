@@ -1050,6 +1050,25 @@ document.addEventListener('DOMContentLoaded', function () {
         if (calendarGrid)
             renderCalendar(currentMonth, currentYear);
     }
+    // Load the YouTube embed only after a click, so the third-party player
+    // cannot spam errors or grow memory while the page sits open.
+    function initVideoFacade() {
+        const facade = document.querySelector('.video-facade');
+        if (!facade)
+            return;
+        facade.addEventListener('click', function () {
+            const id = facade.dataset.videoId;
+            if (!id)
+                return;
+            const iframe = document.createElement('iframe');
+            iframe.src = `https://www.youtube.com/embed/${id}?autoplay=1`;
+            iframe.title = 'YouTube video player';
+            iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+            iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+            iframe.allowFullscreen = true;
+            facade.replaceWith(iframe);
+        }, { once: true });
+    }
     /**
      * === WEBSITE INITIALIZATION ===
      * Main function that runs when the page loads
@@ -1060,6 +1079,7 @@ document.addEventListener('DOMContentLoaded', function () {
     function initializePage() {
         // Get references to all elements needed by the script
         getAllElements();
+        initVideoFacade();
         // Load products data immediately since it's needed for the current page
         if (luxuryProductsListElement) {
             fetch(`${PRIMARY_DATA_URL}?${CACHE_BUSTER}`)
@@ -1296,6 +1316,7 @@ document.addEventListener('DOMContentLoaded', function () {
         'communities.html': 'communities',
         'rosefish.html': 'rosefish',
         'support.html': 'support',
+        'appeal.html': 'support',
         'ratfishrace.html': 'ratfishrace',
         'aquarium.html': 'aquarium',
         'soundboard.html': 'soundboard',
