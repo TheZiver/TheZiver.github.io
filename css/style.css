@@ -2012,6 +2012,23 @@ body.theme-aquarium { background-color: #000000; overflow-x: hidden; }
     transform: translate(-50%, -50%) scale(1.06);
 }
 
+/* Living ASCII fish loop at the bottom of the home page */
+.living-ascii-section {
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid rgba(77, 208, 225, 0.3);
+    text-align: center;
+}
+
+.living-ascii-gif {
+    display: block;
+    width: 100% !important;
+    max-width: 360px !important;
+    height: auto !important;
+    max-height: none !important;
+    margin: 0 auto;
+}
+
 /* Principles Section */
 .principles-section {
     padding: 40px;
