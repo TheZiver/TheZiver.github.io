@@ -1627,8 +1627,8 @@ body.theme-aquarium { background-color: #000000; overflow-x: hidden; }
 
 
 
-.embed-with-longcat { position: relative; width: 100%; height: 80vh; min-height: 400px; overflow: hidden; }
-.embed-with-longcat iframe { display: block; width: 100%; height: 100%; position: relative; z-index: 1; }
+.embed-with-longcat { position: relative; width: 100%; overflow: hidden; }
+.embed-with-longcat iframe { display: block; width: 100%; position: relative; z-index: 1; }
 .longcat-overlay { position: absolute; left: 50%; bottom: 300px; transform: translateX(-50%); z-index: 20; pointer-events: none; display: flex; align-items: center; justify-content: center; will-change: transform; }
 .longcat-spin { display: block; width: auto; max-width: min(520px, 86vw); max-height: min(320px, 28vh); height: auto; transform: scale(6.4); transform-origin: center; animation: longcat-spin 4s linear infinite, rgb-glow 2s linear infinite; filter: none; }
 @keyframes longcat-spin { from { transform: scale(6.4) rotate(0deg); } to { transform: scale(6.4) rotate(360deg); } }

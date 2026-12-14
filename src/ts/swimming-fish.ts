@@ -3,7 +3,7 @@
     const FALLBACK: string = 'images/fish_known.png';
     const CACHE_TTL: number = 30 * 60 * 1000;
     const CONSENT_KEY: string = 'aquarium-fish-consent';
-    const MAX_FISH: number = 24;
+    const MAX_FISH_OTHER_PAGES: number = 24;
 
     interface MovingFish {
         el: HTMLImageElement;
@@ -59,7 +59,9 @@
         container.innerHTML = '';
         fish = [];
         const groups: CommunityGroup[] = await fetchGroups();
-        const shown: CommunityGroup[] = groups.filter(function(g: CommunityGroup) { return Boolean(g.icon_url); }).slice(0, MAX_FISH);
+        const allWithIcons: CommunityGroup[] = groups.filter(function(g: CommunityGroup) { return Boolean(g.icon_url); });
+        const aquarium: boolean = document.body.classList.contains('theme-aquarium');
+        const shown: CommunityGroup[] = aquarium ? allWithIcons : allWithIcons.slice(0, MAX_FISH_OTHER_PAGES);
         if (!shown.length) return;
 
         const sw: number = window.innerWidth, sh: number = window.innerHeight;

@@ -4,7 +4,7 @@
     const FALLBACK = 'images/fish_known.png';
     const CACHE_TTL = 30 * 60 * 1000;
     const CONSENT_KEY = 'aquarium-fish-consent';
-    const MAX_FISH = 24;
+    const MAX_FISH_OTHER_PAGES = 24;
     let fish = [];
     let animId = null;
     let cache = null;
@@ -51,7 +51,9 @@
         container.innerHTML = '';
         fish = [];
         const groups = await fetchGroups();
-        const shown = groups.filter(function (g) { return Boolean(g.icon_url); }).slice(0, MAX_FISH);
+        const allWithIcons = groups.filter(function (g) { return Boolean(g.icon_url); });
+        const aquarium = document.body.classList.contains('theme-aquarium');
+        const shown = aquarium ? allWithIcons : allWithIcons.slice(0, MAX_FISH_OTHER_PAGES);
         if (!shown.length)
             return;
         const sw = window.innerWidth, sh = window.innerHeight;
