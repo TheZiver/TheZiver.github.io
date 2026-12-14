@@ -15,52 +15,6 @@ interface CommunityGroupsResponse {
     community_groups: CommunityGroup[];
 }
 
-// ─── Daily VRChat (main gist) ───
-interface DailyInfo {
-    extra_info: string;
-    description: string;
-    warning: string;
-}
-
-interface FishCommunitiesInfo {
-    verified_info: string;
-    certified_info: string;
-    known_info: string;
-}
-
-interface DailyVRChatData {
-    daily_vrchat: {
-        daily_vrchat_info: DailyInfo;
-        host: string;
-        time: string;
-        started_at: string;
-    };
-    fish_communities: FishCommunitiesInfo;
-    rose_fish: {
-        rose_fish_info: string;
-        vote_info: string;
-        avatar_guidelines: string;
-        members?: string;
-    };
-    daily_special_days?: Array<{
-        date: string;
-        type: string;
-        name: string;
-        description: string;
-        colour?: string;
-        link?: string;
-    }>;
-    wheel_spin_day?: string;
-    wheel_spin_hour?: number;
-    wheel_spin_minute?: number;
-    winners?: Array<{
-        name: string;
-        spun_at: string;
-        gif_url: string;
-        won: string;
-    }>;
-}
-
 // ─── Fish Status ───
 type FishStatus = 'FISH_VERIFIED' | 'FISH_CERTIFIED' | 'FISH' | 'SYSTEM' | 'FISH_KNOWN';
 

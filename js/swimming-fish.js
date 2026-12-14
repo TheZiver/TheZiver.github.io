@@ -4,6 +4,7 @@
     const FALLBACK = 'images/fish_known.png';
     const CACHE_TTL = 30 * 60 * 1000;
     const CONSENT_KEY = 'aquarium-fish-consent';
+    const MAX_FISH = 24;
     let fish = [];
     let animId = null;
     let cache = null;
@@ -35,6 +36,8 @@
             return cache;
         try {
             const r = await fetch(DATA_URL);
+            if (!r.ok)
+                return [];
             const d = await r.json();
             cache = d.community_groups || [];
             cacheTime = now;
@@ -48,39 +51,42 @@
         container.innerHTML = '';
         fish = [];
         const groups = await fetchGroups();
-        if (!groups.length)
+        const shown = groups.filter(function (g) { return Boolean(g.icon_url); }).slice(0, MAX_FISH);
+        if (!shown.length)
             return;
         const sw = window.innerWidth, sh = window.innerHeight;
-        const cols = Math.ceil(Math.sqrt(groups.length * (sw / sh)));
-        const cw = sw / cols, ch = sh / Math.ceil(groups.length / cols);
-        groups.forEach(function (g, i) {
-            if (!g.icon_url)
-                return;
+        const cols = Math.ceil(Math.sqrt(shown.length * (sw / sh)));
+        const cw = sw / cols, ch = sh / Math.ceil(shown.length / cols);
+        shown.forEach(function (g, i) {
             const el = document.createElement('img');
             el.className = 'swimming-image';
             el.alt = '＜＞＜';
-            el.src = g.icon_url;
+            el.src = g.icon_url || FALLBACK;
             el.onerror = function () { this.src = FALLBACK; this.onerror = null; };
             const s = status(g.tags);
             el.classList.add(size(s));
             el.classList.add('status-' + s.toLowerCase());
             const px = (i % cols) * cw + rand(cw * 0.7);
             const py = Math.floor(i / cols) * ch + rand(ch * 0.7);
-            el.dataset.x = px.toString();
-            el.dataset.y = py.toString();
-            el.dataset.sx = (0.3 + rand(0.4)).toFixed(2);
-            el.dataset.sy = (0.2 + rand(0.3)).toFixed(2);
-            el.dataset.dx = (rand(1) > 0.5 ? 1 : -1).toString();
-            el.dataset.dy = (rand(1) > 0.5 ? 1 : -1).toString();
-            el.dataset.wo = (i * 1.5 + rand(5)).toString();
             el.style.transform = 'translate3d(' + px + 'px, ' + py + 'px, 0)';
             container.appendChild(el);
-            fish.push(el);
+            fish.push({
+                el: el,
+                x: px,
+                y: py,
+                sx: 0.3 + rand(0.4),
+                sy: 0.2 + rand(0.3),
+                dx: rand(1) > 0.5 ? 1 : -1,
+                dy: rand(1) > 0.5 ? 1 : -1,
+                wo: i * 1.5 + rand(5),
+                w: 60,
+                h: 60
+            });
         });
         // Measure once after appending instead of every animation frame.
-        fish.forEach(function (el) {
-            el.dataset.w = (el.offsetWidth || 60).toString();
-            el.dataset.h = (el.offsetHeight || 60).toString();
+        fish.forEach(function (f) {
+            f.w = f.el.offsetWidth || 60;
+            f.h = f.el.offsetHeight || 60;
         });
     }
     function tick() {
@@ -98,49 +104,40 @@
         const t = Date.now() / 1000;
         const sw = window.innerWidth, sh = window.innerHeight;
         for (let i = 0; i < fish.length; i++) {
-            const el = fish[i];
-            const w = parseFloat(el.dataset.w || '60');
-            const h = parseFloat(el.dataset.h || '60');
-            let x = parseFloat(el.dataset.x || '0');
-            let y = parseFloat(el.dataset.y || '0');
-            const sx = parseFloat(el.dataset.sx || '0.5');
-            const sy = parseFloat(el.dataset.sy || '0.3');
-            let dx = parseFloat(el.dataset.dx || '1');
-            let dy = parseFloat(el.dataset.dy || '1');
-            const wo = parseFloat(el.dataset.wo || '0');
-            x += dx * sx + (dx * Math.sin((t + wo + 2) * 0.5) * 0.2);
-            y += dy * sy + (Math.sin((t + wo) * 0.3) * 1.0);
-            // Wrap only in the direction of travel and land exactly on the far
-            // edge, so the same wrap can't re-trigger next frame. The old ±10
-            // margin made a fish bounce between both edges every frame, which
-            // re-rolled y each time -> visible "shaking" at the screen edge.
+            const f = fish[i];
+            let x = f.x;
+            let y = f.y;
+            let dx = f.dx;
+            let dy = f.dy;
+            x += dx * f.sx + (dx * Math.sin((t + f.wo + 2) * 0.5) * 0.2);
+            y += dy * f.sy + (Math.sin((t + f.wo) * 0.3) * 1.0);
+            // Wrap only in the direction of travel and land on the far edge.
             if (dx > 0 && x > sw) {
-                x = -w;
+                x = -f.w;
                 y += rand(40) - 20;
             }
-            else if (dx < 0 && x < -w) {
+            else if (dx < 0 && x < -f.w) {
                 x = sw;
                 y += rand(40) - 20;
             }
-            // Aim the fish inward on contact instead of just flipping dy, so the
-            // sine term can't make it flip-flop while pinned to the top/bottom.
+            // Aim the fish inward on contact so it cannot stick to the edges.
             if (y < 0) {
                 y = 0;
                 dy = 1;
             }
-            else if (y > sh - h) {
-                y = sh - h;
+            else if (y > sh - f.h) {
+                y = sh - f.h;
                 dy = -1;
             }
             if (rand(1) < 0.001)
                 dx *= -1;
             if (rand(1) < 0.001)
                 dy *= -1;
-            el.dataset.x = x.toString();
-            el.dataset.y = y.toString();
-            el.dataset.dx = dx.toString();
-            el.dataset.dy = dy.toString();
-            el.style.transform = 'translate3d(' + x.toFixed(1) + 'px, ' + y.toFixed(1) + 'px, 0) scaleX(' + (dx > 0 ? '1' : '-1') + ') rotate(' + (Math.sin(t + wo) * 3).toFixed(2) + 'deg)';
+            f.x = x;
+            f.y = y;
+            f.dx = dx;
+            f.dy = dy;
+            f.el.style.transform = 'translate3d(' + x.toFixed(1) + 'px, ' + y.toFixed(1) + 'px, 0) scaleX(' + (dx > 0 ? '1' : '-1') + ') rotate(' + (Math.sin(t + f.wo) * 3).toFixed(2) + 'deg)';
         }
         animId = requestAnimationFrame(tick);
     }
@@ -176,7 +173,7 @@
         }
         catch { /* ignore */ }
     }
-    // Mobile-only warning: the aquarium downloads a lot of image data.
+    // Mobile-only warning: the aquarium downloads image data.
     function showConsent() {
         return new Promise(function (resolve) {
             const overlay = document.createElement('div');
@@ -225,8 +222,6 @@
         if (mobile && !aquarium)
             return;
         const c = getContainer();
-        // Mobile: ask before downloading the (heavy) fish images, and remember
-        // the answer so the warning only shows once.
         if (mobile) {
             if (hasConsent()) {
                 start(c);

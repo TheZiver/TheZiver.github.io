@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://storage.ko-fi.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; img-src 'self' https: data: https://www.google.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; frame-src 'self' https://www.youtube.com https://itch.io https://storage.ko-fi.com https://docs.google.com; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://cdn.discordapp.com https://favicon-worker.ziver64.workers.dev; base-uri 'self'; form-action 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://storage.ko-fi.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; img-src 'self' https: data: https://www.google.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; frame-src 'self' https://www.youtube.com https://itch.io https://storage.ko-fi.com https://docs.google.com https://fishstructuredchaos.github.io https://platform.twitter.com https://database.theziver.com https://soundboard.theziver.com https://gallery.theziver.com https://talk.theziver.com; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://cdn.discordapp.com https://favicon-worker.ziver64.workers.dev; base-uri 'self'; form-action 'none'">
     <title>＜＞＜ COMMUNITIES</title>
 
     <!-- Favicon -->
@@ -48,7 +48,7 @@
     
     <section class="fish-verified-theme" aria-labelledby="verified-heading">
         <div class="community-section-first">
-            <h1>FISH <span aria-hidden="true">VERIFIED</span></h1>
+            <h2 id="verified-heading">FISH <span aria-hidden="true">VERIFIED</span></h2>
             <a href="https://vrchat.com/home/group/grp_d0475601-af85-4b14-abce-0a1b11c108c9" target="_blank" rel="noopener noreferrer">
                 <img src="images/fish_verified.webp" alt="Fish Verified Logo" class="verified-image" loading="lazy">
             </a>
@@ -91,7 +91,7 @@
 
     <section class="fish-certified-theme" aria-labelledby="certified-heading">
         <div class="community-section">
-            <h1>FISH <span aria-hidden="true">CERTIFIED</span></h1>
+            <h2 id="certified-heading">FISH <span aria-hidden="true">CERTIFIED</span></h2>
             <a href="https://vrchat.com/home/group/grp_27855d51-1d60-473e-bfe3-107c4ccb7cce" target="_blank" rel="noopener noreferrer">
                 <img src="images/fish_certified.webp" alt="Fish Certified Logo" class="verified-image" loading="lazy">
             </a>
@@ -140,7 +140,7 @@
 
     <section class="fish-registered-theme" aria-labelledby="registered-heading">
         <div class="community-section">
-            <h1>FISH <span aria-hidden="true">REGISTERED</span></h1>
+            <h2 id="registered-heading">FISH <span aria-hidden="true">REGISTERED</span></h2>
             <img src="images/fish_known.png" alt="Fish Registered Logo" class="verified-image" loading="lazy">
             <ul id="fish-registered-list">
                 <li id="registered-loading-message"><i>Loading registered communities...</i></li>
@@ -166,7 +166,7 @@
 
     <section class="fish-known-theme" aria-labelledby="known-heading">
         <div class="community-section">
-            <h1>FISH <span aria-hidden="true">KNOWN</span></h1>
+            <h2 id="known-heading">FISH <span aria-hidden="true">KNOWN</span></h2>
             <span class="community-emoji">👀</span>
             <ul id="fish-known-list">
                 <li id="known-loading-message"><i>Loading known communities...</i></li>
@@ -189,7 +189,6 @@
 <script src="js/swimming-fish.js"></script>
 
 <script src="js/back-to-top.js"></script>
-<script src="js/lazy-loading.js"></script>
 <button id="back-to-top" aria-label="Back to top"></button>
 </body>
 </html>

@@ -82,6 +82,7 @@
       canvas.width = Math.round(W * dpr);
       canvas.height = Math.round(H * dpr);
       gradCache = null; // rebuilt lazily on next draw
+      if (reduceMotion && typeof lvl !== "undefined") draw(0);
     }
     fit();
     window.addEventListener("resize", fit);
@@ -606,7 +607,9 @@
     });
   }
 
-  if (document.readyState === "loading") {
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = { parseGoalText: parseGoalText };
+  } else if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", load);
   } else {
     load();
