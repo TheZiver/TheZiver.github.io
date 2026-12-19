@@ -89,6 +89,7 @@ test('all pages and _headers share one CSP with no inline scripts', () => {
   const scriptSrc = headerCsp.match(/script-src([^;]*)/)[1];
   assert.ok(!scriptSrc.includes('unsafe-inline'), 'script-src must not allow unsafe-inline');
   assert.ok(headerCsp.includes('https://favicon-worker.ziver64.workers.dev'), 'connect-src must allow favicon worker');
+  assert.ok(headerCsp.includes('https://servers.theziver.com'), 'frame-src must allow the servers site embed');
 
   for (const f of fs.readdirSync(root).filter(f => f.endsWith('.html'))) {
     const html = fs.readFileSync(path.join(root, f), 'utf8');
@@ -103,4 +104,21 @@ test('clean URL backgrounds map to extensionless page keys', () => {
   assert.ok(src.includes("'daily': 'daily'"));
   assert.ok(!src.includes('preloadBackgroundImages'));
   assert.ok(!src.includes('lazyLoadBackground'));
+});
+
+test('every page navigation includes SERVERS', () => {
+  for (const f of fs.readdirSync(root).filter(f => f.endsWith('.html'))) {
+    const html = fs.readFileSync(path.join(root, f), 'utf8');
+    assert.ok(html.includes('<a href="/servers"'), `${f} nav missing SERVERS`);
+  }
+  const serversHtml = fs.readFileSync(path.join(root, 'servers.html'), 'utf8');
+  assert.ok(serversHtml.includes('href="/servers" class="active"'), 'servers.html must mark SERVERS active');
+});
+
+test('servers.html embeds the standalone server browser', () => {
+  const html = fs.readFileSync(path.join(root, 'servers.html'), 'utf8');
+  assert.ok(html.includes('<iframe id="servers-frame" src="https://servers.theziver.com/"'), 'iframe must point to the standalone server browser');
+  assert.ok(html.includes('allow="clipboard-write"'), 'iframe must allow clipboard writes');
+  assert.ok(html.includes('<script src="js/servers-embed.js"></script>'));
+  assert.ok(!html.includes('js/servers.js'), 'native server script must be gone');
 });
