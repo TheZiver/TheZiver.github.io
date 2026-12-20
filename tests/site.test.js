@@ -125,6 +125,14 @@ test('every page loads the nav hamburger toggle script', () => {
   }
 });
 
+test('aquarium page has no quick bar', () => {
+  const html = fs.readFileSync(path.join(root, 'aquarium.html'), 'utf8');
+  assert.ok(!html.includes('class="quick-bar"'), 'aquarium must not render the quick bar');
+  assert.ok(!html.includes('Discord'), 'aquarium must not render the Discord quick link');
+  assert.ok(!html.includes('VRC Group'), 'aquarium must not render the VRC Group quick link');
+  assert.ok(!html.includes('Ban Appeal'), 'aquarium must not render the Ban Appeal quick link');
+});
+
 test('servers.html embeds the standalone server browser', () => {
   const html = fs.readFileSync(path.join(root, 'servers.html'), 'utf8');
   assert.ok(html.includes('<iframe id="servers-frame" src="https://servers.theziver.com/"'), 'iframe must point to the standalone server browser');

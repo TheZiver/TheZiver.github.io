@@ -1666,6 +1666,12 @@ iframe { width: 100%; max-width: 100%; border: 1px solid #444; margin-top: 1.5em
     .main-nav.nav-menu-ready .quick-bar { gap: 3px; }
 }
 
+/* Aquarium has no quick links; center MENU when it is the only header control. */
+@media (max-width: 900px) {
+    body.theme-aquarium .main-nav.nav-menu-ready { grid-template-columns: 1fr; }
+    body.theme-aquarium .main-nav-toggle { justify-self: center; }
+}
+
 @media (max-width: 767px) { body { font-size: 16px; } p, li, a, div, span { word-wrap: normal; overflow-wrap: normal; word-break: normal; hyphens: none; } h1 { font-size: 2em; } h2 { font-size: 1.7em; } h3 { font-size: 1.4em; } table { display: block; width: 100%; overflow-x: auto; } }
 
 /* Ensure anchor targets are not hidden behind sticky bars */
