@@ -1511,15 +1511,15 @@ iframe { width: 100%; max-width: 100%; border: 1px solid #444; margin-top: 1.5em
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
-    min-height: 30px;
-    padding: 3px 10px;
+    gap: 7px;
+    min-height: 38px;
+    padding: 6px 14px;
     box-sizing: border-box;
-    border-radius: 6px;
+    border-radius: 7px;
     border: 1px solid #333337;
     background: #1a1a1a;
     color: #d6d6da;
-    font-size: 0.76rem;
+    font-size: 0.84rem;
     font-weight: 700;
     line-height: 1.2;
     text-decoration: none;
@@ -1575,8 +1575,9 @@ iframe { width: 100%; max-width: 100%; border: 1px solid #444; margin-top: 1.5em
 
 @media (min-width: 901px) {
     .main-nav ul { flex-wrap: nowrap; }
-    /* Keep the quick links close to the nav and the page content. */
-    .sticky-top + .container { margin-top: 14px; }
+    /* Equal space above and below the quick links centers them between nav and content. */
+    .quick-bar { padding: 10px 12px; }
+    .sticky-top + .container { margin-top: 0; }
 }
 
 @media (max-width: 900px) {
@@ -1599,7 +1600,7 @@ iframe { width: 100%; max-width: 100%; border: 1px solid #444; margin-top: 1.5em
         align-items: center;
         justify-content: center;
         gap: 5px;
-        min-height: 42px;
+        min-height: 44px;
         padding: 8px clamp(8px, 1.2vw, 12px);
         border: 1px solid #333337;
         border-radius: 8px;
@@ -1626,11 +1627,11 @@ iframe { width: 100%; max-width: 100%; border: 1px solid #444; margin-top: 1.5em
         overflow: visible;
     }
     .main-nav.nav-menu-ready .quick-bar-btn {
-        min-height: 40px;
-        padding: 4px clamp(4px, calc(2px + 0.5vw), 7px);
-        gap: 4px;
-        border-radius: 7px;
-        font-size: clamp(0.62rem, calc(0.45rem + 0.6vw), 0.78rem);
+        min-height: 44px;
+        padding: 4px clamp(3px, calc(1px + 0.6vw), 7px);
+        gap: clamp(3px, 0.4vw, 5px);
+        border-radius: 8px;
+        font-size: clamp(0.68rem, calc(0.5rem + 0.55vw), 0.8rem);
     }
     .main-nav.nav-menu-ready > ul { grid-column: 1 / -1; grid-row: 1; }
     .main-nav.nav-menu-ready ul { display: none; }
@@ -1657,6 +1658,11 @@ iframe { width: 100%; max-width: 100%; border: 1px solid #444; margin-top: 1.5em
         font-size: 1em;
         gap: 10px;
     }
+}
+
+@media (max-width: 360px) {
+    .main-nav.nav-menu-ready { padding: 8px; column-gap: 4px; }
+    .main-nav.nav-menu-ready .quick-bar { gap: 3px; }
 }
 
 @media (max-width: 767px) { body { font-size: 16px; } p, li, a, div, span { word-wrap: normal; overflow-wrap: normal; word-break: normal; hyphens: none; } h1 { font-size: 2em; } h2 { font-size: 1.7em; } h3 { font-size: 1.4em; } table { display: block; width: 100%; overflow-x: auto; } }
