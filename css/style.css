@@ -1577,15 +1577,15 @@ iframe { width: 100%; max-width: 100%; border: 1px solid #444; margin-top: 1.5em
 }
 .main-nav ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; padding: 0 8px; }
 .main-nav li { flex: 0 0 auto; margin: 0; }
-.main-nav a { color: #cccccc; text-decoration: none; font-size: clamp(0.8rem, calc(0.2rem + 0.94vw), 0.95rem); padding: 8px clamp(6px, calc(-14px + 1.95vw), 11px); border-radius: 4px; transition: all 0.2s ease; display: inline-flex; align-items: center; gap: clamp(3px, 0.35vw, 5px); white-space: nowrap; }
+.main-nav a { color: #cccccc; text-decoration: none; font-size: clamp(0.7rem, calc(0.25rem + 0.82vw), 1.08rem); padding: 11px clamp(6px, calc(0.8vw - 1px), 14px); border-radius: 5px; transition: all 0.2s ease; display: inline-flex; align-items: center; gap: clamp(4px, 0.4vw, 6px); white-space: nowrap; }
 .main-nav a.active { background-color: #4dd0e1; color: #121212; font-weight: bold; }
 .main-nav-toggle { display: none; }
 
-@media (min-width: 1024px) {
+@media (min-width: 901px) {
     .main-nav ul { flex-wrap: nowrap; }
 }
 
-@media (max-width: 1023px) {
+@media (max-width: 900px) {
     /* Let the header scroll away on small screens instead of pinning a tall stack */
     .sticky-top { position: static; }
     .main-nav { padding: 8px 12px; }
@@ -1594,9 +1594,10 @@ iframe { width: 100%; max-width: 100%; border: 1px solid #444; margin-top: 1.5em
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        gap: 8px;
-        min-height: 44px;
-        padding: 8px 16px;
+        gap: 9px;
+        min-height: 48px;
+        padding: 10px 20px;
+        font-size: 1.05rem;
         border: 1px solid #333337;
         border-radius: 8px;
         background: #26262a;
