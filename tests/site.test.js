@@ -99,6 +99,15 @@ test('all pages and _headers share one CSP with no inline scripts', () => {
   }
 });
 
+test('every page declares a dark color scheme to prevent browser auto-dark recoloring', () => {
+  const css = fs.readFileSync(path.join(root, 'css', 'style.css'), 'utf8');
+  assert.match(css, /:root\s*\{[\s\S]*?color-scheme:\s*dark;/);
+  for (const f of fs.readdirSync(root).filter(f => f.endsWith('.html'))) {
+    const html = fs.readFileSync(path.join(root, f), 'utf8');
+    assert.ok(html.includes('<meta name="color-scheme" content="dark">'), `${f} missing dark color-scheme meta`);
+  }
+});
+
 test('clean URL backgrounds map to extensionless page keys', () => {
   const src = fs.readFileSync(path.join(root, 'src', 'ts', 'script.ts'), 'utf8');
   assert.ok(src.includes("'daily': 'daily'"));
@@ -125,12 +134,14 @@ test('every page loads the nav hamburger toggle script', () => {
   }
 });
 
-test('aquarium page has no quick bar', () => {
+test('aquarium quick bar is mobile-only and header stays above fish layer', () => {
   const html = fs.readFileSync(path.join(root, 'aquarium.html'), 'utf8');
-  assert.ok(!html.includes('class="quick-bar"'), 'aquarium must not render the quick bar');
-  assert.ok(!html.includes('Discord'), 'aquarium must not render the Discord quick link');
-  assert.ok(!html.includes('VRC Group'), 'aquarium must not render the VRC Group quick link');
-  assert.ok(!html.includes('Ban Appeal'), 'aquarium must not render the Ban Appeal quick link');
+  const css = fs.readFileSync(path.join(root, 'css', 'style.css'), 'utf8');
+  assert.ok(html.includes('class="quick-bar"'), 'aquarium must render the quick bar for mobile');
+  assert.ok(html.includes('Discord') && html.includes('VRC Group') && html.includes('Ban Appeal'));
+  assert.match(css, /body\.theme-aquarium \.quick-bar \{ display: none; \}/, 'aquarium quick bar must be hidden on desktop');
+  assert.match(css, /@media \(max-width: 900px\) \{[\s\S]*?\.sticky-top \{ position: relative; top: auto; \}/, 'mobile header needs a stacking context above the fish layer');
+  assert.ok(!css.includes('body.theme-aquarium .main-nav.nav-menu-ready'), 'aquarium mobile header should use the normal MENU + quick links row');
 });
 
 test('servers.html embeds the standalone server browser', () => {
