@@ -2246,17 +2246,17 @@ body.fish-consent-open { overflow: hidden; }
     margin: 0 auto 16px; padding: 8px 20px;
     color: #fff !important; font-size: 0.9em; font-weight: bold;
     text-decoration: none;
-    background: linear-gradient(135deg, #0097a7, #4dd0e1);
+    background: linear-gradient(135deg, #43a047, #66bb6a);
     border: 1px solid rgba(255,255,255,0.15);
     border-radius: 8px;
     width: fit-content;
-    box-shadow: 0 3px 10px rgba(0, 151, 167, 0.35);
+    box-shadow: 0 3px 10px rgba(67, 160, 71, 0.35);
     transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 .servers-open-btn i { margin-right: 6px; font-size: 0.85em; }
 .servers-open-btn:hover {
     transform: translateY(-2px);
-    box-shadow: 0 5px 18px rgba(0, 151, 167, 0.5);
-    background: linear-gradient(135deg, #00acc1, #80deea);
+    box-shadow: 0 5px 18px rgba(67, 160, 71, 0.5);
+    background: linear-gradient(135deg, #4caf50, #81c784);
     color: #fff !important;
 }
