@@ -17,6 +17,31 @@
         btn.innerHTML = '<i class="fa-solid fa-bars" aria-hidden="true"></i><span>MENU</span>';
         list.id = 'main-nav-list';
         navEl.insertBefore(btn, list);
+        // Mobile: quick links share the menu-button row. Desktop: keep them centered below the nav.
+        const quickBar = navEl.parentElement ? navEl.parentElement.querySelector(':scope > .quick-bar') : null;
+        const mobileNav = window.matchMedia('(max-width: 900px)');
+        if (quickBar) {
+            quickBar.querySelectorAll('.quick-bar-btn').forEach(function (link) {
+                const label = link.querySelector('span') ? link.querySelector('span').textContent?.trim() : '';
+                if (label && !link.getAttribute('aria-label'))
+                    link.setAttribute('aria-label', label);
+                if (label && !link.title)
+                    link.title = label;
+            });
+        }
+        function placeQuickBar(mobile) {
+            if (!quickBar)
+                return;
+            if (mobile)
+                navEl.insertBefore(quickBar, list);
+            else if (navEl.parentElement)
+                navEl.parentElement.insertBefore(quickBar, navEl.nextSibling);
+        }
+        placeQuickBar(mobileNav.matches);
+        if (typeof mobileNav.addEventListener === 'function')
+            mobileNav.addEventListener('change', function (event) {
+                placeQuickBar(event.matches);
+            });
         navEl.classList.add('nav-menu-ready');
         function setOpen(open) {
             navEl.classList.toggle('nav-open', open);

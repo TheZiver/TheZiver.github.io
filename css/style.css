@@ -1488,13 +1488,12 @@ iframe { width: 100%; max-width: 100%; border: 1px solid #444; margin-top: 1.5em
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 10px;
-    min-height: 52px;
-    max-height: 52px;
-    padding: 4px 12px;
+    gap: 8px;
+    width: 100%;
+    margin: 0;
+    padding: 4px 12px 0;
     box-sizing: border-box;
     white-space: nowrap;
-    overflow: hidden;
     background: transparent;
     border-bottom: none;
 }
@@ -1508,19 +1507,21 @@ iframe { width: 100%; max-width: 100%; border: 1px solid #444; margin-top: 1.5em
 
 /* Scoped under .sticky-top so page themes can never recolor these buttons */
 .sticky-top .quick-bar-btn {
+    position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    min-height: 44px;
-    padding: 4px 16px;
+    gap: 6px;
+    min-height: 30px;
+    padding: 3px 10px;
     box-sizing: border-box;
-    border-radius: 8px;
+    border-radius: 6px;
     border: 1px solid #333337;
     background: #1a1a1a;
-    color: #e0e0e0;
-    font-size: 0.85em;
-    font-weight: bold;
+    color: #d6d6da;
+    font-size: 0.76rem;
+    font-weight: 700;
+    line-height: 1.2;
     text-decoration: none;
 }
 
@@ -1536,15 +1537,15 @@ iframe { width: 100%; max-width: 100%; border: 1px solid #444; margin-top: 1.5em
 
 .sticky-top .quick-bar-btn .fa-discord {
     color: #7289da;
-    font-size: 1.1em;
+    font-size: 1em;
 }
 
 .sticky-top .quick-bar-btn .si-vrchat {
     /* Local SVG mask instead of the simple-icons webfont: the CDN font
        intermittently failed to load (tofu box on mobile) and shifts glyphs on every release. */
     display: inline-block;
-    width: 1.1em;
-    height: 1.1em;
+    width: 1em;
+    height: 1em;
     vertical-align: middle;
     color: #ffffff;
     background-color: currentColor;
@@ -1554,19 +1555,6 @@ iframe { width: 100%; max-width: 100%; border: 1px solid #444; margin-top: 1.5em
 
 .sticky-top .quick-bar-btn .fa-rotate-left {
     color: #6e9f94;
-}
-
-@media (max-width: 420px) {
-    .quick-bar {
-        gap: 6px;
-        padding: 4px 8px;
-    }
-
-    .sticky-top .quick-bar-btn {
-        padding: 4px 10px;
-        font-size: 0.78em;
-        gap: 6px;
-    }
 }
 
 /* WCAG C34: un-fix sticky header on short landscape screens so content keeps room */
@@ -1581,43 +1569,82 @@ iframe { width: 100%; max-width: 100%; border: 1px solid #444; margin-top: 1.5em
 .main-nav a.active { background-color: #4dd0e1; color: #121212; font-weight: bold; }
 .main-nav-toggle { display: none; }
 
+.main-nav.nav-menu-ready { display: flex; flex-direction: column; align-items: center; }
+.main-nav.nav-menu-ready > ul { order: 1; width: 100%; }
+.main-nav.nav-menu-ready > .quick-bar { order: 2; }
+
 @media (min-width: 901px) {
     .main-nav ul { flex-wrap: nowrap; }
+    /* Keep the quick links close to the nav and the page content. */
+    .sticky-top + .container { margin-top: 14px; }
 }
 
 @media (max-width: 900px) {
     /* Let the header scroll away on small screens instead of pinning a tall stack */
     .sticky-top { position: static; }
     .main-nav { padding: 8px 12px; }
-    .main-nav.nav-menu-ready { display: flex; flex-direction: column; align-items: center; }
+    .main-nav.nav-menu-ready {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        align-items: center;
+        column-gap: 8px;
+        box-sizing: border-box;
+        width: 100%;
+    }
     .main-nav-toggle {
+        grid-column: 1;
+        grid-row: 1;
+        justify-self: start;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        gap: 9px;
-        min-height: 48px;
-        padding: 10px 20px;
-        font-size: 1.05rem;
+        gap: 5px;
+        min-height: 42px;
+        padding: 8px clamp(8px, 1.2vw, 12px);
         border: 1px solid #333337;
         border-radius: 8px;
         background: #26262a;
         color: #e0e0e0;
         font: inherit;
+        font-size: clamp(0.8rem, calc(0.55rem + 0.45vw), 0.95rem);
         font-weight: bold;
         cursor: pointer;
     }
     .main-nav-toggle[aria-expanded="true"] { border-color: #4dd0e1; color: #fff; }
     .main-nav-toggle:focus-visible { outline: 2px solid #4dd0e1; outline-offset: 2px; }
+
+    /* Quick links sit on the same row as the menu button. */
+    .main-nav.nav-menu-ready > .quick-bar {
+        grid-column: 2;
+        grid-row: 1;
+        justify-content: flex-end;
+        gap: 4px;
+        margin: 0;
+        padding: 0;
+        min-height: 0;
+        max-height: none;
+        overflow: visible;
+    }
+    .main-nav.nav-menu-ready .quick-bar-btn {
+        min-height: 40px;
+        padding: 4px clamp(4px, calc(2px + 0.5vw), 7px);
+        gap: 4px;
+        border-radius: 7px;
+        font-size: clamp(0.62rem, calc(0.45rem + 0.6vw), 0.78rem);
+    }
+    .main-nav.nav-menu-ready > ul { grid-column: 1 / -1; grid-row: 1; }
     .main-nav.nav-menu-ready ul { display: none; }
     .main-nav.nav-menu-ready.nav-open ul {
         display: flex;
+        grid-row: 2;
+        justify-self: center;
         flex-direction: column;
         justify-content: flex-start;
         align-items: stretch;
         width: 100%;
         max-width: 420px;
         margin-top: 8px;
-        padding: 0;
+        padding: 2px 0 0;
         gap: 4px;
     }
     .main-nav.nav-menu-ready.nav-open li { width: 100%; }
