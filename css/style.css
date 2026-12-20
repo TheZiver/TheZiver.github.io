@@ -1481,6 +1481,7 @@ iframe { width: 100%; max-width: 100%; border: 1px solid #444; margin-top: 1.5em
     position: sticky;
     top: 0;
     z-index: 1001;
+    margin-bottom: 0;
 }
 
 .quick-bar {
