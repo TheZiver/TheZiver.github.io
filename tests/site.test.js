@@ -115,6 +115,16 @@ test('every page navigation includes SERVERS', () => {
   assert.ok(serversHtml.includes('href="/servers" class="active"'), 'servers.html must mark SERVERS active');
 });
 
+test('every page loads the nav hamburger toggle script', () => {
+  const css = fs.readFileSync(path.join(root, 'css', 'style.css'), 'utf8');
+  assert.ok(css.includes('.main-nav-toggle'), 'hamburger CSS missing');
+  assert.ok(css.includes('.main-nav.nav-menu-ready.nav-open ul'), 'open menu CSS missing');
+  for (const f of fs.readdirSync(root).filter(f => f.endsWith('.html'))) {
+    const html = fs.readFileSync(path.join(root, f), 'utf8');
+    assert.ok(html.includes('<script src="js/nav-menu.js"></script>'), `${f} missing nav-menu.js`);
+  }
+});
+
 test('servers.html embeds the standalone server browser', () => {
   const html = fs.readFileSync(path.join(root, 'servers.html'), 'utf8');
   assert.ok(html.includes('<iframe id="servers-frame" src="https://servers.theziver.com/"'), 'iframe must point to the standalone server browser');
